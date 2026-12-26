@@ -1,0 +1,60 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyPUdPpqqO0xTKdenNMb53IL",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/Amirul4x/TGNN_MIMO_WPT/blob/main/code/margin_uncertainty_test.ipyn\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 1,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "RuiNmUZOwLPD",
+        "outputId": "a2e09744-5497-41a6-ff27-0b2b888d198a"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "target=80% A same margin: rate=5.233, met=79.4%\n",
+            "target=80% C speed known: rate=5.251, met=79.7%\n",
+            "target=90% A same margin: rate=4.229, met=89.5%\n",
+            "target=90% C speed known: rate=4.507, met=89.5%\n",
+            "target=80% B learned: rate=5.665, met=80.5%\n",
+            "target=90% B learned: rate=5.132, met=90.2%\n",
+            "target=80% D fixed rho=0.348: rate=4.648, met=80.2%\n",
+            "target=90% D fixed rho=0.539: rate=3.249, met=89.9%\n"
+          ]
+        }
+      ],
+      "source": [
+        "!python margin_test.py"
+      ]
+    }
+  ]
+}
