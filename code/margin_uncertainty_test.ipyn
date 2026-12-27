@@ -4,7 +4,8 @@
   "metadata": {
     "colab": {
       "provenance": [],
-      "authorship_tag": "ABX9TyPUdPpqqO0xTKdenNMb53IL",
+      "mount_file_id": "1uZg3cYNAuB7iqTl6zk5FiKj30Nw8Ujz1",
+      "authorship_tag": "ABX9TyNDGrgZ/2P2ywZYT3pJyBqF",
       "include_colab_link": true
     },
     "kernelspec": {
@@ -28,7 +29,7 @@
     },
     {
       "cell_type": "code",
-      "execution_count": 1,
+      "execution_count": null,
       "metadata": {
         "colab": {
           "base_uri": "https://localhost:8080/"
@@ -54,6 +55,126 @@
       ],
       "source": [
         "!python margin_test.py"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "!sed 's/default_rng(7)/default_rng(1)/' margin_test.py > seed1.py\n",
+        "!sed 's/default_rng(7)/default_rng(2)/' margin_test.py > seed2.py\n",
+        "!echo \"--- seed 1\" && python seed1.py\n",
+        "!echo \"--- seed 2\" && python seed2.py"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "H7VeIIZSyIAP",
+        "outputId": "7540384f-615a-4dc8-a54f-4ac09a1044bc"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "--- seed 1\n",
+            "target=80% A same margin: rate=5.279, met=79.5%\n",
+            "target=80% C speed known: rate=5.319, met=79.3%\n",
+            "target=90% A same margin: rate=4.260, met=89.7%\n",
+            "target=90% C speed known: rate=4.535, met=89.6%\n",
+            "target=80% B learned: rate=5.654, met=80.5%\n",
+            "target=90% B learned: rate=5.160, met=89.3%\n",
+            "target=80% D fixed rho=0.346: rate=4.674, met=79.7%\n",
+            "target=90% D fixed rho=0.541: rate=3.243, met=90.1%\n",
+            "--- seed 2\n",
+            "target=80% A same margin: rate=5.193, met=79.9%\n",
+            "target=80% C speed known: rate=5.261, met=79.5%\n",
+            "target=90% A same margin: rate=4.190, met=89.9%\n",
+            "target=90% C speed known: rate=4.494, met=89.8%\n",
+            "target=80% B learned: rate=5.589, met=81.0%\n",
+            "target=90% B learned: rate=5.104, met=89.9%\n",
+            "target=80% D fixed rho=0.348: rate=4.647, met=79.5%\n",
+            "target=90% D fixed rho=0.554: rate=3.147, met=89.9%\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "for s in [1, 2]:\n",
+        "    code = open('nonlinear_test.py').read().replace('default_rng(7)', f'default_rng({s})')\n",
+        "    open(f'nl_seed{s}.py', 'w').write(code)\n",
+        "\n",
+        "for s in [1, 2]:\n",
+        "    for target in [8, 16]:\n",
+        "        print(f\"--- seed {s}, {target} mW\")\n",
+        "        !python nl_seed{s}.py {target}"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "EohRVAUFFVpA",
+        "outputId": "372e35bf-9771-4298-f8bd-5c8cefe26e87"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "--- seed 1, 8 mW\n",
+            "DC target=8 mW -> RF threshold=11.46 mW\n",
+            "target=80% A same margin: rate=6.472, met=79.5%\n",
+            "target=80% C speed known: rate=6.477, met=79.3%\n",
+            "target=90% A same margin: rate=5.693, met=89.8%\n",
+            "target=90% C speed known: rate=5.791, met=89.7%\n",
+            "target=80% B learned: rate=6.853, met=81.2%\n",
+            "target=90% B learned: rate=6.426, met=89.8%\n",
+            "target=80% D fixed rho=0.202: rate=6.002, met=79.8%\n",
+            "target=90% D fixed rho=0.334: rate=4.776, met=90.1%\n",
+            "target=80% F fixed-variance MC: rate=6.770, met=79.9% (var=0.210)\n",
+            "target=90% F fixed-variance MC: rate=5.674, met=89.7% (var=0.210)\n",
+            "--- seed 1, 16 mW\n",
+            "DC target=16 mW -> RF threshold=19.75 mW\n",
+            "target=80% A same margin: rate=4.400, met=79.7%\n",
+            "target=80% C speed known: rate=4.488, met=79.5%\n",
+            "target=90% A same margin: rate=2.998, met=89.8%\n",
+            "target=90% C speed known: rate=3.529, met=89.8%\n",
+            "target=80% B learned: rate=4.822, met=80.3%\n",
+            "target=90% B learned: rate=4.207, met=89.9%\n",
+            "target=80% D fixed rho=0.468: rate=3.755, met=79.7%\n",
+            "target=90% D fixed rho=0.710: rate=2.126, met=90.0%\n",
+            "target=80% F fixed-variance MC: rate=4.329, met=79.4% (var=0.210)\n",
+            "target=90% F fixed-variance MC: rate=2.472, met=89.1% (var=0.210)\n",
+            "--- seed 2, 8 mW\n",
+            "DC target=8 mW -> RF threshold=11.46 mW\n",
+            "target=80% A same margin: rate=6.400, met=80.1%\n",
+            "target=80% C speed known: rate=6.409, met=80.0%\n",
+            "target=90% A same margin: rate=5.608, met=90.0%\n",
+            "target=90% C speed known: rate=5.755, met=89.8%\n",
+            "target=80% B learned: rate=6.769, met=82.2%\n",
+            "target=90% B learned: rate=6.359, met=90.2%\n",
+            "target=80% D fixed rho=0.205: rate=5.953, met=79.6%\n",
+            "target=90% D fixed rho=0.340: rate=4.711, met=89.7%\n",
+            "target=80% F fixed-variance MC: rate=6.756, met=80.1% (var=0.210)\n",
+            "target=90% F fixed-variance MC: rate=5.626, met=90.1% (var=0.210)\n",
+            "--- seed 2, 16 mW\n",
+            "DC target=16 mW -> RF threshold=19.75 mW\n",
+            "target=80% A same margin: rate=4.314, met=80.0%\n",
+            "target=80% C speed known: rate=4.444, met=79.4%\n",
+            "target=90% A same margin: rate=2.880, met=89.9%\n",
+            "target=90% C speed known: rate=3.518, met=89.8%\n",
+            "target=80% B learned: rate=4.782, met=80.4%\n",
+            "target=90% B learned: rate=4.135, met=90.1%\n",
+            "target=80% D fixed rho=0.470: rate=3.732, met=79.5%\n",
+            "target=90% D fixed rho=0.728: rate=2.006, met=89.9%\n",
+            "target=80% F fixed-variance MC: rate=4.281, met=80.1% (var=0.210)\n",
+            "target=90% F fixed-variance MC: rate=2.471, met=89.2% (var=0.210)\n"
+          ]
+        }
       ]
     }
   ]
