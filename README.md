@@ -45,7 +45,6 @@ Across unseen random seeds (`10, 11, 12`), the marginal value of temporal CSI hi
 
 ## Repository Structure
 ```text
-├── notebooks/               # Training & evaluation notebooks (update with your file names)
-├── results/                 # Raw logs and generated tables
+├── notebooks/               # Training & evaluation notebooks (update with your exact file names)
 ├── fig_demand.png           # Sum-rate vs. required power (3-seed mean ± std)
 └── README.md
